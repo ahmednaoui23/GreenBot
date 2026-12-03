@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GreenBot – Chatbot Serre Intelligente</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="chat">
+    <header>
+      <div class="logo">🌱</div>
+      <h1>GreenBot <small>Assistant agronome – Serre intelligente (ESP32 · MQTT)</small></h1>
+      <span id="status" class="status off">…</span>
+    </header>
+
+    <div id="metrics" class="metrics" aria-live="polite"></div>
+
+    <div id="messages"></div>
+
+    <form class="composer" id="form" autocomplete="off">
+      <button type="button" class="btn mic" id="micBtn" title="Commande vocale">🎤</button>
+      <input id="input" type="text" dir="auto"
+             placeholder="Allume la lampe · chaa3al el dhaw · analyse mes données · شعل المروحة">
+      <button class="btn" type="submit" title="Envoyer">➤</button>
+    </form>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
