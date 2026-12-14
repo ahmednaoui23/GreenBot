@@ -8,7 +8,9 @@ Serre connectée pilotée par un chatbot : on consulte les mesures et on command
 
 
 
-https://github.com/user-attachments/assets/36994121-3f91-4d4c-82ee-a85fc4e8a717
+
+https://github.com/user-attachments/assets/47c4e0e3-7670-4ed4-91bf-1ea287efadeb
+
 
 
 
