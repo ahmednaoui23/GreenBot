@@ -6,7 +6,11 @@ Serre connectée pilotée par un chatbot : on consulte les mesures et on command
 
 
 
-Uploading 61b6861a-7115-4d93-801e-b290626a2533.mp4…
+
+
+https://github.com/user-attachments/assets/36994121-3f91-4d4c-82ee-a85fc4e8a717
+
+
 
 
 
