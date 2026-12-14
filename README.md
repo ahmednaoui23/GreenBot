@@ -1,5 +1,27 @@
 # 🌱 GreenBot – Serre intelligente (ESP32 · MQTT · FastAPI · Groq)
 
+Serre connectée pilotée par un chatbot : on consulte les mesures et on commande les équipements par texte ou par la voix. Le backend FastAPI communique avec l'ESP32 via MQTT et utilise un LLM (Groq) avec function calling.
+
+## Démo
+
+
+
+Uploading 61b6861a-7115-4d93-801e-b290626a2533.mp4…
+
+
+
+## Fonctionnalités
+
+- Chatbot agronome (derja) avec function calling
+- Commande des équipements, avec sécurité pompe et confirmation de l'ESP32
+- Statistiques, tendances et alertes par culture
+- Régulation automatique en tâche de fond
+- Reconnaissance vocale
+- Compréhension locale en secours
+- Mode simulation, sans matériel
+
+## Structure
+
 ```
 greenbot/
 ├── backend/
@@ -42,23 +64,41 @@ greenbot/
 ```
 
 ## Lancer
+
+**Linux / macOS**
+
 ```bash
 cd backend
-python -m venv .venv && source .venv/bin/activate      # Windows : .venv\Scripts\activate
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env                                     # puis éditer GROQ_API_KEY
+cp .env.example .env        # puis renseigner GROQ_API_KEY
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
-Ouvrir **http://localhost:8000** (le frontend est servi par FastAPI) ; docs API : `/docs`.
-Dans le chat : `backend` teste la connexion, `simulation` passe en démo sans matériel.
+
+**Windows (PowerShell)**
+
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env      # puis renseigner GROQ_API_KEY
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+Ouvrir http://localhost:8000 (le frontend est servi par FastAPI). Documentation de l'API : http://localhost:8000/docs
+
+Dans le chat, `backend` teste la connexion et `simulation` passe en démo sans matériel.
 
 ## Étendre
+
 | Je veux… | Je modifie |
 |---|---|
 | ajouter un équipement | `constants.py` (DEVICES) + firmware ESP32 + `frontend/js/state.js` |
 | ajouter une culture | `constants.py` (CROPS) |
 | ajouter un outil IA | `llm/tools.py` (schéma + handler) |
-| changer le comportement/ton du bot | `llm/prompts.py` |
+| changer le comportement / ton du bot | `llm/prompts.py` |
 | changer de modèle | `GROQ_MODEL` dans `.env` |
 | stocker l'historique en base | remplacer `store.py` (SQLite / InfluxDB) |
 | changer de LLM | `llm/agent.py` uniquement |
